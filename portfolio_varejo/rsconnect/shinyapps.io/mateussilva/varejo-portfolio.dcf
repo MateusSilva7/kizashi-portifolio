@@ -1,0 +1,10 @@
+name: varejo-portfolio
+title:
+username: mateussilva
+account: mateussilva
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17685093
+bundleId: 12391274
+url: https://mateussilva.shinyapps.io/varejo-portfolio/
+version: 1

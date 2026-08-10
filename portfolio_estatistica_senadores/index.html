@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil de Senadores Eleitos 2022 — Case de Consultoria Estatística | Kizashi Consultoria</title>
+<style>
+  :root{
+    --red:#A11D21; --red-dark:#7c1518; --ink:#1c1c1c; --sub:#5b5b5b;
+    --bg:#faf9f7; --card:#ffffff; --line:#e7e2dd;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Georgia','Times New Roman',serif;background:var(--bg);color:var(--ink);}
+  .topbar{background:var(--ink);color:#fff;padding:10px 24px;font-family:Arial,sans-serif;
+    font-size:12.5px;display:flex;justify-content:space-between;align-items:center;letter-spacing:.3px;}
+  .topbar a{color:#f2d9da;text-decoration:none;font-weight:700;}
+  .topbar a:hover{text-decoration:underline;}
+  header.hero{padding:64px 24px 40px;text-align:center;max-width:840px;margin:0 auto;}
+  .kicker{font-family:Arial,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:1.6px;
+    text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 18px;}
+  .lede{font-size:17px;line-height:1.65;color:var(--sub);max-width:680px;margin:0 auto;}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px;
+    font-family:Arial,sans-serif;}
+  .badge{font-size:11.5px;font-weight:700;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;color:var(--sub);}
+  section{max-width:960px;margin:0 auto;padding:0 24px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:28px 32px;margin:28px 0;}
+  .panel h2{font-family:Arial,sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;color:var(--red);margin:0 0 14px;}
+  .panel p{font-size:15.5px;line-height:1.7;color:#333;margin:0 0 12px;}
+  .panel p:last-child{margin-bottom:0;}
+  .questions{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;}
+  @media(max-width:720px){.questions{grid-template-columns:1fr;}}
+  .qcard{background:#fbf0f0;border:1px solid #f0d6d6;border-radius:10px;padding:16px 18px;
+    font-family:Arial,sans-serif;font-size:14px;color:#5a1416;line-height:1.55;}
+  .qcard b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--red);margin-bottom:6px;}
+  .var-block{margin:44px 0;}
+  .var-title{font-size:22px;font-weight:700;margin:0 0 4px;border-bottom:3px solid var(--red);
+    display:inline-block;padding-bottom:4px;}
+  .var-sub{font-family:Arial,sans-serif;color:var(--sub);font-size:13px;margin:10px 0 18px;}
+  .chart-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+  @media(max-width:760px){.chart-row{grid-template-columns:1fr;}}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:12px 12px 4px;}
+  figure img{width:100%;height:auto;display:block;border-radius:4px;}
+  figcaption{font-family:Arial,sans-serif;font-size:12px;color:var(--sub);
+    padding:8px 4px 10px;text-align:center;}
+  .finding{font-family:Arial,sans-serif;font-size:13.5px;line-height:1.6;color:#333;
+    background:#f6f6f4;border-left:3px solid var(--red);padding:12px 14px;margin-top:16px;
+    border-radius:0 8px 8px 0;}
+  .finding b{color:var(--red-dark);}
+  .sig{color:#166534;font-weight:700;}
+  .nsig{color:#6b7280;font-weight:700;}
+  footer{max-width:960px;margin:60px auto 0;padding:28px 24px 60px;
+    font-family:Arial,sans-serif;font-size:13px;color:var(--sub);border-top:1px solid var(--line);}
+  footer a{color:var(--red);text-decoration:none;font-weight:700;}
+  footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span>KIZASHI CONSULTORIA — Portfólio</span>
+    <a href="../portfolio_site/index.html">← Ver todos os cases</a>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Case de consultoria estatística · ESTAT/UnB</div>
+    <h1>Perfil de Senadores Eleitos no Brasil — 2022</h1>
+    <p class="lede">
+      Como raça, estado civil, idade, escolaridade e gasto de campanha se distribuem
+      entre candidatos eleitos e não eleitos, e entre homens e mulheres eleitos ao
+      Senado — com testes de hipótese formais para cada comparação.
+    </p>
+    <div class="badges">
+      <span class="badge">📊 Dados públicos — TSE</span>
+      <span class="badge">🧮 12 testes estatísticos</span>
+      <span class="badge">🎓 Projeto real ESTAT/UnB</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="panel">
+      <h2>Contexto e perguntas</h2>
+      <p>
+        Este case usa a base pública de candidaturas do TSE (Tribunal Superior Eleitoral)
+        para as eleições de 2022, filtrada para o cargo de Senador. É a mesma classe de
+        pergunta que aparece o tempo todo em consultoria de dados: "existe diferença real
+        aqui, ou é só ruído da amostra?" — respondida com o teste estatístico certo para
+        cada tipo de variável.
+      </p>
+      <div class="questions">
+        <div class="qcard">
+          <b>Pergunta 1</b>
+          Entre as mulheres candidatas ao Senado, o perfil de quem foi eleita difere de
+          quem não foi eleita (raça, estado civil, idade, escolaridade, gasto de campanha)?
+        </div>
+        <div class="qcard">
+          <b>Pergunta 2</b>
+          Entre os senadores efetivamente eleitos, esse mesmo perfil difere entre homens
+          e mulheres?
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Método</h2>
+      <p>
+        Variáveis categóricas (raça, estado civil, faixa etária, escolaridade) foram
+        comparadas com <b>teste qui-quadrado</b> (com simulação de p-valor via Monte
+        Carlo, B = 100.000) e <b>teste exato de Fisher</b> como confirmação. Variáveis
+        contínuas (idade, gasto total de campanha) tiveram sua normalidade checada com
+        <b>Shapiro-Wilk</b> antes de decidir entre <b>teste t</b> (dados normais) ou
+        <b>teste de Wilcoxon</b> (dados não-normais). Nível de significância adotado: 5%.
+      </p>
+    </div>
+  </section>
+
+  <section>
+
+    <div class="var-block">
+      <div class="var-title">Raça</div>
+      <div class="var-sub">Distribuição racial declarada</div>
+      <div class="chart-row">
+        <figure>
+          <img src="assets/senadoras_raca_pospleito_2022.png" alt="Raça por pós-pleito, senadoras 2022">
+          <figcaption>Candidatas mulheres, por resultado da eleição</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/senadores_eleitos_raca_genero_2022.png" alt="Raça por gênero, senadores eleitos 2022">
+          <figcaption>Senadores eleitos, por gênero</figcaption>
+        </figure>
+      </div>
+      <div class="finding">
+        <b>Achado:</b> nenhuma diferença estatisticamente significativa em nenhuma das
+        duas comparações — <span class="nsig">qui-quadrado p = 0,44</span> e
+        <span class="nsig">Fisher p = 0,74</span> (eleitas vs. não eleitas);
+        <span class="nsig">qui-quadrado p = 0,67</span> e
+        <span class="nsig">Fisher p = 1,00</span> (por gênero, entre eleitos).
+      </div>
+    </div>
+
+    <div class="var-block">
+      <div class="var-title">Estado civil</div>
+      <div class="var-sub">Situação conjugal declarada</div>
+      <div class="chart-row">
+        <figure>
+          <img src="assets/senadoras_estadocivil_pospleito_2022.png" alt="Estado civil por pós-pleito, senadoras 2022">
+          <figcaption>Candidatas mulheres, por resultado da eleição</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/senadores_eleitos_estadocivil_genero_2022.png" alt="Estado civil por gênero, senadores eleitos 2022">
+          <figcaption>Senadores eleitos, por gênero</figcaption>
+        </figure>
+      </div>
+      <div class="finding">
+        <b>Achado:</b> sem diferença significativa —
+        <span class="nsig">qui-quadrado p = 0,68</span> e
+        <span class="nsig">Fisher p = 0,68</span> (eleitas vs. não eleitas);
+        <span class="nsig">Fisher p = 0,50</span> (por gênero, entre eleitos).
+      </div>
+    </div>
+
+    <div class="var-block">
+      <div class="var-title">Faixa etária</div>
+      <div class="var-sub">Jovens · Maduros · Terceira idade</div>
+      <div class="chart-row">
+        <figure>
+          <img src="assets/senadoras_faixaetaria_pospleito_2022.png" alt="Faixa etária por pós-pleito, senadoras 2022">
+          <figcaption>Candidatas mulheres, por resultado da eleição</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/senadores_eleitos_faixaetaria_genero_2022.png" alt="Faixa etária por gênero, senadores eleitos 2022">
+          <figcaption>Senadores eleitos, por gênero</figcaption>
+        </figure>
+      </div>
+      <div class="finding">
+        <b>Achado:</b> sem diferença significativa —
+        <span class="nsig">qui-quadrado p = 0,61</span> (eleitas vs. não eleitas);
+        <span class="nsig">Fisher p = 1,00</span> (por gênero, entre eleitos).
+      </div>
+    </div>
+
+    <div class="var-block">
+      <div class="var-title">Idade</div>
+      <div class="var-sub">Distribuição contínua, em anos</div>
+      <div class="chart-row">
+        <figure>
+          <img src="assets/senadoras_idade_pospleito_2022.png" alt="Idade por pós-pleito, senadoras 2022">
+          <figcaption>Candidatas mulheres, por resultado da eleição</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/senadores_eleitos_idade_genero_2022.png" alt="Idade por gênero, senadores eleitos 2022">
+          <figcaption>Senadores eleitos, por gênero</figcaption>
+        </figure>
+      </div>
+      <div class="finding">
+        <b>Achado:</b> distribuição de idade das candidatas não é normal
+        (<span class="nsig">Shapiro-Wilk p &lt; 0,01</span>), por isso comparada com
+        Wilcoxon. Entre eleitos, a idade é normal
+        (<span class="nsig">Shapiro-Wilk p = 0,61</span>) e não difere por gênero
+        (<span class="nsig">teste t p = 0,10</span>,
+        <span class="nsig">Wilcoxon p = 0,16</span>).
+      </div>
+    </div>
+
+    <div class="var-block">
+      <div class="var-title">Escolaridade</div>
+      <div class="var-sub">Nível de instrução declarado</div>
+      <div class="chart-row">
+        <figure>
+          <img src="assets/senadoras_escolaridade_pospleito_2022.png" alt="Escolaridade por pós-pleito, senadoras 2022">
+          <figcaption>Candidatas mulheres, por resultado da eleição</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/senadores_eleitos_escolaridade_genero_2022.png" alt="Escolaridade por gênero, senadores eleitos 2022">
+          <figcaption>Senadores eleitos, por gênero</figcaption>
+        </figure>
+      </div>
+      <div class="finding">
+        <b>Achado:</b> sem diferença significativa em nenhuma das duas comparações
+        (<span class="nsig">qui-quadrado p = 1,00</span> em ambas) — o eleitorado do
+        Senado é majoritariamente formado por candidatos com ensino superior completo,
+        independente de gênero ou resultado da eleição.
+      </div>
+    </div>
+
+    <div class="var-block">
+      <div class="var-title">Gasto total de campanha</div>
+      <div class="var-sub">Valor declarado, em reais</div>
+      <div class="chart-row">
+        <figure>
+          <img src="assets/senadoras_gastototal_pospleito_2022.png" alt="Gasto total por pós-pleito, senadoras 2022">
+          <figcaption>Candidatas mulheres, por resultado da eleição</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/senadores_eleitos_gastototal_genero_2022.png" alt="Gasto total por gênero, senadores eleitos 2022">
+          <figcaption>Senadores eleitos, por gênero</figcaption>
+        </figure>
+      </div>
+      <div class="finding">
+        <b>Achado:</b> a única diferença estatisticamente significativa do case —
+        entre as candidatas mulheres, gasto de campanha e resultado da eleição estão
+        associados (<span class="sig">Wilcoxon p = 0,01</span>, dados não-normais pelo
+        Shapiro-Wilk, p &lt; 0,001): candidatas eleitas tendem a ter gasto declarado
+        maior. Já entre eleitos, o gasto não difere por gênero
+        (<span class="nsig">teste t p = 0,63</span>,
+        <span class="nsig">Wilcoxon p = 0,72</span>).
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <p><b>Sobre os dados:</b> base 100% pública, disponibilizada pelo TSE
+    (Tribunal Superior Eleitoral) — candidaturas ao Senado, eleições de 2022. Nenhum
+    dado privado de cliente é usado neste case; nomes de candidatos são informação
+    pública por determinação legal.</p>
+    <p>Análise conduzida como projeto real da ESTAT — Empresa Júnior de Estatística da
+    Universidade de Brasília (UnB). Consultor responsável: Mateus Silva.</p>
+    <p style="margin-top:18px;">
+      <a href="../portfolio_site/index.html">← Voltar ao portfólio Kizashi Consultoria</a>
+    </p>
+  </footer>
+
+</body>
+</html>

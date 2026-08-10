@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizashi Consultoria — Dashboards e Análise de Dados sob medida</title>
+<meta name="description" content="Dashboards Shiny/R, painéis de gestão e consultoria estatística — do dado bruto ao produto em produção.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <span class="brand-mark">K</span>
+        Kizashi Consultoria
+      </a>
+      <div class="nav-links">
+        <a href="#cases">Portfólio</a>
+        <a href="#como-trabalho">Como trabalho</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a class="nav-cta" href="#contato">Falar comigo</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="kicker">🧪 Portfólio com 5 cases reais e públicos</div>
+      <h1>Dashboards e análise de dados que <span class="accent">viram decisão</span>, não só relatório</h1>
+      <p class="hero-sub">
+        Construo painéis de gestão em R/Shiny e conduzo análises estatísticas sob medida —
+        do levantamento de dados ao produto publicado, testado com quem realmente usa.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contato">💬 Iniciar uma conversa</a>
+        <a class="btn btn-ghost" href="#cases">Ver os cases ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-val">5</div><div class="hstat-lbl">Cases publicados</div></div>
+        <div class="hstat"><div class="hstat-val">2</div><div class="hstat-lbl">Produtos em produção real</div></div>
+        <div class="hstat"><div class="hstat-val">R/Shiny</div><div class="hstat-lbl">Stack principal</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-kicker">Portfólio</div>
+      <h2 class="sec-title">Cinco cases, dois tipos de trabalho</h2>
+      <p class="sec-sub">
+        Dashboards operacionais completos (dados fictícios, arquitetura real) e consultoria
+        estatística aplicada (dados públicos, achados reais). Todo o portfólio é demonstração —
+        nenhum dado de cliente real é exibido em nenhum dos cases abaixo.
+      </p>
+
+      <div class="cases-grid">
+
+        <div class="case-card">
+          <div class="case-top">
+            <div class="case-icon" style="background:#eaf1ff;">🏢</div>
+            <span class="case-tag tag-live">Ao vivo</span>
+          </div>
+          <h3 class="case-title">BSB.STAY — Painel Mestre</h3>
+          <p class="case-desc">
+            Dashboard administrativo de uma plataforma de gestão de aluguel por temporada:
+            carteira consolidada de proprietários e imóveis, revisão gerencial e insights de
+            receita. Baseado em produto real em produção para uma administradora de imóveis.
+          </p>
+          <div class="case-meta">
+            <b>Login demo:</b> usuário <code>demo</code>, senha <code>demo2026</code> ·
+            R/Shiny, SQLite, Plotly
+          </div>
+          <div class="case-links">
+            <a class="case-link primary" href="https://mateussilva.shinyapps.io/bsbstay-portfolio/" target="_blank" rel="noopener">Ver demo →</a>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-top">
+            <div class="case-icon" style="background:#f3ecff;">🔑</div>
+            <span class="case-tag tag-live">Ao vivo</span>
+          </div>
+          <h3 class="case-title">BSB.STAY — Painel do Proprietário</h3>
+          <p class="case-desc">
+            Mesmo produto, outra persona: visão individual do proprietário do imóvel, com
+            prestação de contas, cálculo de rateio entre coproprietários, calendário de
+            ocupação e relatório de reservas. Mostra a arquitetura multi-perfil de um só app.
+          </p>
+          <div class="case-meta">
+            <b>Login demo:</b> CPF <code>560.410.837-46</code> (qualquer senha) · mesmo app do
+            case acima, login diferente
+          </div>
+          <div class="case-links">
+            <a class="case-link primary" href="https://mateussilva.shinyapps.io/bsbstay-portfolio/" target="_blank" rel="noopener">Ver demo →</a>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-top">
+            <div class="case-icon" style="background:#eafaf3;">🎯</div>
+            <span class="case-tag tag-live">Ao vivo</span>
+          </div>
+          <h3 class="case-title">MIRAI OKR — Dashboard de Gestão</h3>
+          <p class="case-desc">
+            Painel de gestão estratégica corporativa: acompanhamento de OKRs por objetivo,
+            matriz de contribuição projeto×objetivo, pipeline de renovação de contas e
+            alertas fiscais/orçamentários.
+          </p>
+          <div class="case-meta">
+            <b>Acesso:</b> direto, sem login · R/Shiny, SQLite, identidade visual própria
+          </div>
+          <div class="case-links">
+            <a class="case-link primary" href="https://mateussilva.shinyapps.io/mirai-dashboard-portfolio/" target="_blank" rel="noopener">Ver demo →</a>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-top">
+            <div class="case-icon" style="background:#fdecec;">📊</div>
+            <span class="case-tag tag-live">Ao vivo</span>
+          </div>
+          <h3 class="case-title">Consultoria Estatística — Senadores 2022</h3>
+          <p class="case-desc">
+            Análise real, feita na ESTAT/UnB: perfil de senadores eleitos em 2022 por gênero
+            (raça, idade, escolaridade, estado civil, gasto de campanha), com 12 testes de
+            hipótese formais e dados 100% públicos do TSE.
+          </p>
+          <div class="case-meta">
+            <b>Método:</b> qui-quadrado, Fisher, Shapiro-Wilk, teste t, Wilcoxon · página
+            estática com achados reais
+          </div>
+          <div class="case-links">
+            <a class="case-link primary" href="../portfolio_estatistica_senadores/index.html">Ver análise →</a>
+          </div>
+        </div>
+
+        <div class="case-card full">
+          <div class="case-top">
+            <div class="case-icon" style="background:#fff4e5;">🛒</div>
+            <span class="case-tag tag-live">Ao vivo</span>
+          </div>
+          <h3 class="case-title">Painel de Vendas & Conversão (Varejo/E-commerce)</h3>
+          <p class="case-desc">
+            Dashboard de vendas para loja online fictícia: receita e ticket médio mensal,
+            funil de conversão (visita → carrinho → checkout → compra) e ranking de produtos
+            por categoria — o tipo de pedido mais comum em projetos freelance de dashboard.
+          </p>
+          <div class="case-meta">
+            <b>Acesso:</b> direto, sem login · R/Shiny, SQLite, Plotly
+          </div>
+          <div class="case-links">
+            <a class="case-link primary" href="https://mateussilva.shinyapps.io/varejo-portfolio/" target="_blank" rel="noopener">Ver demo →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="como-trabalho" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-kicker">Como trabalho</div>
+      <h2 class="sec-title">Do dado bruto ao painel em produção</h2>
+      <p class="sec-sub">
+        O mesmo processo por trás dos cases acima — adaptado ao tamanho e à urgência de
+        cada projeto.
+      </p>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-num">01 — Levantamento</div>
+          <h3>Entender antes de construir</h3>
+          <p>Mapeamento das fontes de dados existentes (planilhas, sistemas, formulários) e
+          das perguntas que o painel precisa responder no dia a dia.</p>
+        </div>
+        <div class="work-card">
+          <div class="work-num">02 — Construção</div>
+          <h3>Dashboard funcional, não protótipo</h3>
+          <p>R/Shiny com camada de dados isolada (SQLite/ETL), pronto para produção — não
+          um mockup estático.</p>
+        </div>
+        <div class="work-card">
+          <div class="work-num">03 — Publicação</div>
+          <h3>No ar, com quem usa validando</h3>
+          <p>Deploy (shinyapps.io, Render ou servidor próprio) e ajustes com base no uso real
+          de quem vai olhar o painel toda semana.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <div class="sec-kicker" style="color:#8ea7c2;">Contato</div>
+      <h2 class="sec-title">Tem um dado parado numa planilha que devia ser um painel?</h2>
+      <p class="sec-sub">
+        Me conta o que você precisa acompanhar — respondo com um caminho possível, prazo e
+        se faz sentido eu tocar o projeto.
+      </p>
+      <div class="contact-ctas">
+        <a class="btn btn-primary" href="mailto:mateus.fslima22@gmail.com?subject=Projeto%20de%20dashboard%20%2F%20an%C3%A1lise%20de%20dados">✉️ mateus.fslima22@gmail.com</a>
+        <a class="btn btn-ghost" href="https://wa.me/5561993550408?text=Ol%C3%A1%2C%20vi%20o%20portf%C3%B3lio%20da%20Kizashi%20Consultoria%20e%20quero%20conversar%20sobre%20um%20projeto" target="_blank" rel="noopener">📱 (61) 99355-0408</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Kizashi Consultoria — todos os dados exibidos no portfólio são fictícios ou públicos,
+      gerados exclusivamente para fins de demonstração.
+      · <a href="https://mateussilva.shinyapps.io/bsbstay-portfolio/" target="_blank" rel="noopener">BSB.STAY</a>
+      · <a href="https://mateussilva.shinyapps.io/mirai-dashboard-portfolio/" target="_blank" rel="noopener">MIRAI OKR</a>
+      · <a href="../portfolio_estatistica_senadores/index.html">Senadores 2022</a>
+      · <a href="https://mateussilva.shinyapps.io/varejo-portfolio/" target="_blank" rel="noopener">Varejo</a>
+    </div>
+  </footer>
+
+</body>
+</html>

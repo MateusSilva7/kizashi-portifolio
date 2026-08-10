@@ -1,0 +1,10 @@
+name: bsbstay-portfolio
+title: BSB.STAY — Portfolio Demo
+username: mateussilva
+account: mateussilva
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17680155
+bundleId: 12391264
+url: https://mateussilva.shinyapps.io/bsbstay-portfolio/
+version: 1
