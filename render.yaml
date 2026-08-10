@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kizashi-consultoria
+    env: static
+    buildCommand: echo "Site estático — sem build necessário"
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=3600
