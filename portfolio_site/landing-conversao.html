@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizashi Consultoria — Painéis de gestão e análise de dados sob medida</title>
+<meta name="description" content="Dashboards R/Shiny em produção e consultoria estatística com rigor metodológico. Portfólio 100% público e testável ao vivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   CONCEITO: "Central de comando de dados" — a página se parece
+   com um painel de monitoramento (o produto vendido), não com
+   um folder de vendas genérico. Grade tipo papel milimetrado,
+   leituras em monoespaçada, vermelho = sinal ativo/CTA.
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --navy:#0a1622; --navy-deep:#060d16; --navy-panel:#0f1c2e;
+  --red:#c4272e; --red-dark:#8f1a20; --red-glow:rgba(196,39,46,.35);
+  --ink:#0f1c2e; --sub:#5b6b7d; --line:#e5e9ef; --bg:#f7f8fa; --card:#ffffff;
+  --ok:#00b388;
+  --f-head:'Inter',sans-serif; --f-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--f-head);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.6;}
+a{color:inherit;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+.mono{font-family:var(--f-mono);}
+section{padding:96px 0;}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);
+  font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--red);margin-bottom:16px;}
+.kicker::before{content:'●';font-size:9px;animation:blink 1.8s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+.sec-title{font-size:clamp(24px,3.4vw,36px);font-weight:800;margin:0 0 14px;line-height:1.2;max-width:760px;}
+.sec-sub{color:var(--sub);font-size:15.5px;max-width:600px;margin-bottom:48px;}
+
+/* ── Grid texture (mission-control backdrop) ────────────── */
+.grid-bg{background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:38px 38px;}
+
+/* ── Nav ─────────────────────────────────────────────────── */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,13,22,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.08);}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:16px;text-decoration:none;}
+.brand-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--red),var(--red-dark));
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;
+  font-family:var(--f-mono);}
+.nav-links{display:flex;gap:26px;font-size:13.5px;font-weight:600;}
+.nav-links a{color:#c8d4e0;text-decoration:none;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{background:var(--red);color:#fff !important;padding:10px 20px;border-radius:8px;
+  font-weight:700;font-size:13px;text-decoration:none;transition:background .15s;}
+.nav-cta:hover{background:var(--red-dark);}
+@media(max-width:780px){.nav-links{display:none;}}
+
+/* ── Hero ────────────────────────────────────────────────── */
+header.hero{position:relative;overflow:hidden;color:#fff;padding:120px 0 100px;
+  background:
+    radial-gradient(ellipse 900px 600px at 88% 15%, var(--red-glow), transparent 60%),
+    linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 60%, #1a0a0c 130%);}
+header.hero .grid-mask{position:absolute;inset:0;
+  mask-image:radial-gradient(ellipse 750px 550px at 82% 20%, #000 0%, transparent 70%);}
+.hero .wrap{position:relative;z-index:1;}
+.status-line{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;
+  color:#7d97b3;margin-bottom:28px;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);}
+h1{font-family:var(--f-head);font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:800;
+  margin-bottom:22px;max-width:780px;}
+h1 .accent{color:#ff5a5f;}
+.hero-sub{font-size:17px;color:#a9bdd3;max-width:600px;margin-bottom:36px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:9px;
+  font-weight:700;font-size:14.5px;text-decoration:none;border:none;cursor:pointer;
+  font-family:var(--f-head);transition:transform .15s,background .15s;}
+.btn:hover{transform:translateY(-1px);}
+.btn-primary{background:var(--red);color:#fff;}
+.btn-primary:hover{background:var(--red-dark);}
+.btn-ghost{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.2);}
+.btn-ghost:hover{background:rgba(255,255,255,.13);}
+.readouts{display:flex;gap:0;flex-wrap:wrap;}
+.readout{padding:0 30px 0 0;margin-right:30px;border-right:1px solid rgba(255,255,255,.12);}
+.readout:last-child{border-right:none;}
+.readout-val{font-family:var(--f-mono);font-size:26px;font-weight:700;}
+.readout-lbl{font-size:11px;color:#8ea7c2;text-transform:uppercase;letter-spacing:.6px;margin-top:4px;}
+
+/* ── Panel card (dashboard-widget look, reused everywhere) ── */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;
+  box-shadow:0 1px 3px rgba(15,28,46,.04);position:relative;}
+.panel::before{content:'';position:absolute;top:0;left:16px;right:16px;height:3px;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--red),transparent);}
+.panel-dark{background:var(--navy-panel);border:1px solid rgba(255,255,255,.08);color:#fff;}
+
+/* ── Benefícios ──────────────────────────────────────────── */
+.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media(max-width:900px){.benefit-grid{grid-template-columns:1fr;}}
+.benefit-card{padding:24px;}
+.benefit-tag{font-family:var(--f-mono);font-size:11px;color:var(--red);margin-bottom:12px;}
+.benefit-card h3{font-size:16.5px;margin-bottom:8px;}
+.benefit-card p{color:var(--sub);font-size:13.5px;}
+
+/* ── Como funciona (timeline estilo terminal) ───────────── */
+section.process{background:var(--navy);color:#fff;}
+.process .sec-sub{color:#93a8bf;}
+.timeline{display:flex;flex-direction:column;gap:0;max-width:720px;}
+.tl-step{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.tl-step:last-child{border-bottom:none;}
+.tl-idx{font-family:var(--f-mono);font-size:13px;color:var(--red);flex-shrink:0;width:64px;padding-top:2px;}
+.tl-body h3{font-size:16px;margin-bottom:6px;}
+.tl-body p{color:#93a8bf;font-size:13.5px;}
+
+/* ── Para quem é / não é ─────────────────────────────────── */
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:760px){.fit-grid{grid-template-columns:1fr;}}
+.fit-card{padding:28px;}
+.fit-card.yes{border-top:3px solid var(--ok);}
+.fit-card.no{border-top:3px solid var(--sub);}
+.fit-card h3{font-size:15px;margin-bottom:16px;font-family:var(--f-mono);text-transform:uppercase;
+  letter-spacing:.5px;}
+.fit-card.yes h3{color:var(--ok);}
+.fit-card.no h3{color:var(--sub);}
+.fit-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.fit-list li{font-size:14px;padding-left:26px;position:relative;color:#374151;}
+.fit-list li::before{position:absolute;left:0;font-family:var(--f-mono);font-weight:700;}
+.fit-card.yes .fit-list li::before{content:'✓';color:var(--ok);}
+.fit-card.no .fit-list li::before{content:'×';color:var(--sub);}
+
+/* ── Cases (prova social) ────────────────────────────────── */
+.cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+@media(max-width:820px){.cases-grid{grid-template-columns:1fr;}}
+.case-card{padding:22px;display:flex;flex-direction:column;gap:10px;}
+.case-top{display:flex;align-items:center;justify-content:space-between;}
+.case-tag{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#e6f7f1;color:#00875a;}
+.case-title{font-size:16px;font-weight:800;}
+.case-desc{color:var(--sub);font-size:13px;line-height:1.6;}
+.case-link{font-size:12.5px;font-weight:700;color:var(--red);text-decoration:none;}
+
+/* ── Depoimentos (marcados como ilustrativos, visível) ──── */
+section.testimonials{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.illustrative-flag{display:inline-flex;align-items:center;gap:8px;background:#fff4e5;color:#9a5b00;
+  border:1px solid #f3d9ad;border-radius:8px;padding:10px 16px;font-size:12.5px;font-weight:600;
+  margin-bottom:36px;font-family:var(--f-head);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+.testi-card{padding:24px;}
+.testi-quote{font-size:14px;color:#374151;line-height:1.65;margin-bottom:18px;}
+.testi-who{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--navy-panel);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:13px;font-weight:700;}
+.testi-name{font-size:13px;font-weight:700;}
+.testi-role{font-size:11.5px;color:var(--sub);}
+.testi-example-badge{font-family:var(--f-mono);font-size:9.5px;color:#b06a00;text-transform:uppercase;
+  letter-spacing:.4px;margin-top:2px;}
+
+/* ── Oferta ──────────────────────────────────────────────── */
+section.offer{background:var(--navy);color:#fff;}
+.offer-panel{max-width:680px;margin:0 auto;padding:40px;text-align:center;}
+.offer-panel .badge{display:inline-block;font-family:var(--f-mono);font-size:11px;color:var(--red);
+  background:rgba(196,39,46,.12);border:1px solid rgba(196,39,46,.35);padding:6px 14px;
+  border-radius:999px;margin-bottom:20px;}
+.offer-panel h3{font-size:24px;margin-bottom:10px;}
+.offer-panel .price-note{font-family:var(--f-mono);font-size:14px;color:#93a8bf;margin-bottom:28px;}
+.offer-includes{list-style:none;text-align:left;max-width:420px;margin:0 auto 32px;display:flex;
+  flex-direction:column;gap:12px;}
+.offer-includes li{font-size:14px;padding-left:26px;position:relative;color:#dbe6f0;}
+.offer-includes li::before{content:'✓';position:absolute;left:0;color:var(--ok);font-family:var(--f-mono);font-weight:700;}
+
+/* ── Garantia ────────────────────────────────────────────── */
+.guarantee-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:760px){.guarantee-grid{grid-template-columns:1fr;}}
+.guarantee-card{padding:26px;text-align:center;}
+.guarantee-icon{font-size:28px;margin-bottom:14px;}
+.guarantee-card h3{font-size:15.5px;margin-bottom:8px;}
+.guarantee-card p{color:var(--sub);font-size:13px;}
+
+/* ── FAQ (accordion) ─────────────────────────────────────── */
+.faq-list{max-width:760px;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:22px 0;font-size:15px;
+  font-weight:700;font-family:var(--f-head);color:var(--ink);cursor:pointer;display:flex;
+  justify-content:space-between;align-items:center;gap:16px;}
+.faq-q .plus{font-family:var(--f-mono);color:var(--red);font-size:18px;transition:transform .2s;flex-shrink:0;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a p{color:var(--sub);font-size:14px;line-height:1.65;padding-bottom:22px;}
+
+/* ── CTA final ───────────────────────────────────────────── */
+section.final-cta{position:relative;overflow:hidden;color:#fff;text-align:center;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);}
+section.final-cta::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 700px 400px at 50% 0%, var(--red-glow), transparent 65%);}
+.final-cta .wrap{position:relative;z-index:1;}
+.final-cta .sec-title{margin:0 auto 14px;color:#fff;}
+.final-cta .sec-sub{margin:0 auto 32px;color:#a9bdd3;}
+.final-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+footer.site-footer{background:var(--navy-deep);color:#8a97a6;padding:32px 0;text-align:center;
+  font-size:12px;border-top:1px solid rgba(255,255,255,.06);}
+footer.site-footer a{color:#ff9a9e;text-decoration:none;}
+</style>
+</head>
+<body>
+
+  <nav class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <span class="brand-mark">K</span>
+        Kizashi Consultoria
+      </a>
+      <div class="nav-links">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#cases">Portfólio</a>
+        <a href="#oferta">Como funciona</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="#oferta">Solicitar orçamento</a>
+    </div>
+  </nav>
+
+  <!-- HERO ─────────────────────────────────────────────── -->
+  <header class="hero grid-bg" id="top">
+    <div class="grid-mask"></div>
+    <div class="wrap">
+      <div class="status-line"><span class="status-dot"></span> PAINEL AO VIVO · 5 CASES PUBLICADOS E TESTÁVEIS AGORA</div>
+      <h1>Seus dados merecem um painel, não mais uma <span class="accent">planilha</span></h1>
+      <p class="hero-sub">
+        Construo dashboards R/Shiny publicados e em produção de verdade, e conduzo análises
+        estatísticas com rigor metodológico — para empresas que decidem tarde e pesquisas
+        que precisam de método, não achismo.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#oferta">💬 Solicitar orçamento</a>
+        <a class="btn btn-ghost" href="#cases">Ver os cases ao vivo ↓</a>
+      </div>
+      <div class="readouts">
+        <div class="readout"><div class="readout-val">05</div><div class="readout-lbl">Cases publicados</div></div>
+        <div class="readout"><div class="readout-val">02</div><div class="readout-lbl">Produtos em produção real</div></div>
+        <div class="readout"><div class="readout-val">R/Shiny</div><div class="readout-lbl">Stack principal</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- O QUE VOCÊ GANHA ─────────────────────────────────── -->
+  <section id="beneficios">
+    <div class="wrap">
+      <div class="kicker">O que você ganha</div>
+      <h2 class="sec-title">Não é gráfico bonito. É decisão mais rápida.</h2>
+      <p class="sec-sub">Seis mudanças concretas no dia a dia de quem sai da planilha e passa a ter painel.</p>
+      <div class="benefit-grid">
+        <div class="panel benefit-card">
+          <div class="benefit-tag mono">01 · velocidade</div>
+          <h3>Decisões mais rápidas</h3>
+          <p>Menos "vou levantar isso e te retorno", mais número certo na tela, na hora.</p>
+        </div>
+        <div class="panel benefit-card">
+          <div class="benefit-tag mono">02 · automação</div>
+          <h3>Fim do relatório manual</h3>
+          <p>Um painel que atualiza sozinho substitui a planilha remontada toda semana.</p>
+        </div>
+        <div class="panel benefit-card">
+          <div class="benefit-tag mono">03 · visibilidade</div>
+          <h3>Tempo real, não fim de mês</h3>
+          <p>Veja o que está acontecendo no negócio antes que vire um problema maior.</p>
+        </div>
+        <div class="panel benefit-card">
+          <div class="benefit-tag mono">04 · método</div>
+          <h3>Estatística de verdade</h3>
+          <p>Teste de hipótese e método por trás de cada achado — não só cor e forma.</p>
+        </div>
+        <div class="panel benefit-card">
+          <div class="benefit-tag mono">05 · integração</div>
+          <h3>Um só lugar confiável</h3>
+          <p>Planilhas, formulários e sistemas dispersos organizados numa base única.</p>
+        </div>
+        <div class="panel benefit-card">
+          <div class="benefit-tag mono">06 · produção</div>
+          <h3>Publicado, não prometido</h3>
+          <p>Painel no ar e testado com quem usa — não uma demonstração que fica só no PDF.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA ────────────────────────────────────── -->
+  <section class="process" id="como-funciona">
+    <div class="wrap">
+      <div class="kicker">Como funciona</div>
+      <h2 class="sec-title">Três etapas, do dado bruto ao painel publicado</h2>
+      <p class="sec-sub">O mesmo processo por trás de cada case do portfólio abaixo.</p>
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="tl-idx mono">STEP 01</div>
+          <div class="tl-body">
+            <h3>Levantamento</h3>
+            <p>Mapeio as fontes de dados existentes (planilhas, sistemas, formulários) e as
+            perguntas que o painel precisa responder no dia a dia.</p>
+          </div>
+        </div>
+        <div class="tl-step">
+          <div class="tl-idx mono">STEP 02</div>
+          <div class="tl-body">
+            <h3>Construção</h3>
+            <p>R/Shiny com camada de dados isolada (SQLite/ETL), pronto para produção —
+            não um mockup estático.</p>
+          </div>
+        </div>
+        <div class="tl-step">
+          <div class="tl-idx mono">STEP 03</div>
+          <div class="tl-body">
+            <h3>Publicação</h3>
+            <p>Deploy (shinyapps.io, Render ou servidor próprio) e ajustes com base no uso
+            real de quem vai olhar o painel toda semana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É / NÃO É ──────────────────────────────── -->
+  <section id="para-quem">
+    <div class="wrap">
+      <div class="kicker">Pra quem é isso</div>
+      <h2 class="sec-title">Antes de falar comigo, confira se faz sentido</h2>
+      <div class="fit-grid">
+        <div class="panel fit-card yes">
+          <h3>É pra você se</h3>
+          <ul class="fit-list">
+            <li>Sua empresa tem dados em planilhas, mas ninguém olha eles toda semana</li>
+            <li>Você quer um painel publicado de verdade, não um mockup em PDF</li>
+            <li>Você é pesquisador(a) e precisa de análise estatística com método formal</li>
+            <li>Você valida fornecedor vendo o trabalho funcionando, não só print</li>
+          </ul>
+        </div>
+        <div class="panel fit-card no">
+          <h3>Provavelmente não é pra você se</h3>
+          <ul class="fit-list">
+            <li>Você precisa de um app mobile nativo (meu foco é dashboard web)</li>
+            <li>Você quer o projeto pronto amanhã, sem levantamento nenhum</li>
+            <li>Você já tem uma equipe de dados interna cobrindo isso</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO / PROVA SOCIAL ─────────────────────────── -->
+  <section id="cases" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="kicker">Prova social</div>
+      <h2 class="sec-title">5 cases publicados — não print, link</h2>
+      <p class="sec-sub">Todo o portfólio é demonstração com dados fictícios ou públicos, mas os apps estão
+      realmente no ar. Clique e teste.</p>
+      <div class="cases-grid">
+        <div class="panel case-card">
+          <div class="case-top"><span class="case-title">BSB.STAY — Painel Mestre</span><span class="case-tag">ao vivo</span></div>
+          <p class="case-desc">Dashboard administrativo de uma plataforma de aluguel por temporada — carteira
+          consolidada, revisão gerencial, insights de receita.</p>
+          <a class="case-link" href="https://mateussilva.shinyapps.io/bsbstay-portfolio/" target="_blank" rel="noopener">Ver demo →</a>
+        </div>
+        <div class="panel case-card">
+          <div class="case-top"><span class="case-title">BSB.STAY — Painel do Proprietário</span><span class="case-tag">ao vivo</span></div>
+          <p class="case-desc">Mesmo produto, outra persona: visão do proprietário do imóvel com rateio entre
+          coproprietários e calendário de ocupação.</p>
+          <a class="case-link" href="https://mateussilva.shinyapps.io/bsbstay-portfolio/" target="_blank" rel="noopener">Ver demo →</a>
+        </div>
+        <div class="panel case-card">
+          <div class="case-top"><span class="case-title">MIRAI OKR</span><span class="case-tag">ao vivo</span></div>
+          <p class="case-desc">Gestão estratégica corporativa: OKRs, matriz de contribuição projeto×objetivo,
+          pipeline de contas e alertas orçamentários.</p>
+          <a class="case-link" href="https://mateussilva.shinyapps.io/mirai-dashboard-portfolio/" target="_blank" rel="noopener">Ver demo →</a>
+        </div>
+        <div class="panel case-card">
+          <div class="case-top"><span class="case-title">Consultoria Estatística — Senadores 2022</span><span class="case-tag">ao vivo</span></div>
+          <p class="case-desc">Análise real da ESTAT/UnB: perfil de eleitos por gênero, 12 testes de hipótese,
+          dados 100% públicos do TSE.</p>
+          <a class="case-link" href="../portfolio_estatistica_senadores/index.html">Ver análise →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS (ilustrativos, sinalizado) ──────────── -->
+  <section class="testimonials">
+    <div class="wrap">
+      <div class="kicker">Depoimentos</div>
+      <h2 class="sec-title">O que clientes reais vão poder dizer aqui</h2>
+      <div class="illustrative-flag">
+        ⚠️ Exemplos ilustrativos — Kizashi ainda não tem depoimentos reais publicados.
+        Troque estes 3 cards pelos primeiros feedbacks de clientes assim que tiver.
+      </div>
+      <div class="testi-grid">
+        <div class="panel testi-card">
+          <p class="testi-quote">"Antes a gente só olhava os números uma vez por mês. Agora é uma aba aberta o
+          dia inteiro."</p>
+          <div class="testi-who">
+            <div class="testi-avatar mono">EX</div>
+            <div><div class="testi-name">Exemplo ilustrativo</div><div class="testi-role">Dono de pequena empresa</div></div>
+          </div>
+        </div>
+        <div class="panel testi-card">
+          <p class="testi-quote">"Precisava de rigor estatístico pro mestrado e recebi não só o gráfico, mas o
+          porquê do teste escolhido."</p>
+          <div class="testi-who">
+            <div class="testi-avatar mono">EX</div>
+            <div><div class="testi-name">Exemplo ilustrativo</div><div class="testi-role">Pesquisador(a) de pós-graduação</div></div>
+          </div>
+        </div>
+        <div class="panel testi-card">
+          <p class="testi-quote">"O que mais pesou foi poder testar o painel funcionando antes de fechar,
+          não só ver um print."</p>
+          <div class="testi-who">
+            <div class="testi-avatar mono">EX</div>
+            <div><div class="testi-name">Exemplo ilustrativo</div><div class="testi-role">Gestor(a) de operações</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA ───────────────────────────────────────────── -->
+  <section class="offer" id="oferta">
+    <div class="wrap">
+      <div class="panel panel-dark offer-panel">
+        <div class="badge mono">ORÇAMENTO SOB MEDIDA</div>
+        <h3>Sem preço fixo de tabela — o escopo é seu</h3>
+        <p class="price-note">Cada painel/análise tem tamanho diferente. Você me conta o problema, eu volto
+        com escopo e prazo antes de qualquer compromisso.</p>
+        <ul class="offer-includes">
+          <li>Levantamento das fontes de dados atuais</li>
+          <li>Dashboard R/Shiny publicado (não protótipo)</li>
+          <li>Ajustes inclusos até você aprovar o painel</li>
+          <li>Deploy e um período de acompanhamento pós-entrega</li>
+        </ul>
+        <a class="btn btn-primary" href="https://wa.me/5561993550408?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20para%20um%20painel%20de%20dados" target="_blank" rel="noopener">💬 Solicitar orçamento no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTIA ─────────────────────────────────────────── -->
+  <section id="garantia">
+    <div class="wrap">
+      <div class="kicker">Garantia</div>
+      <h2 class="sec-title">Você decide antes de qualquer compromisso maior</h2>
+      <div class="guarantee-grid">
+        <div class="panel guarantee-card">
+          <div class="guarantee-icon">🩺</div>
+          <h3>Diagnóstico inicial sem custo</h3>
+          <p>A primeira conversa é pra entender seu problema e te dizer se — e como — dá pra
+          resolver. Sem custo, sem compromisso.</p>
+        </div>
+        <div class="panel guarantee-card">
+          <div class="guarantee-icon">🔧</div>
+          <h3>Ajustes inclusos até aprovação</h3>
+          <p>O painel só é considerado entregue quando você aprova o que está vendo — os
+          ajustes até lá estão inclusos no escopo combinado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ───────────────────────────────────────────────── -->
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="kicker">Perguntas frequentes</div>
+      <h2 class="sec-title">Antes de perguntar, talvez já esteja aqui</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Quanto custa um painel? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Não trabalho com tabela fixa — o preço depende de quantas fontes de dados
+          existem, quantas visões o painel precisa ter e da urgência. Você recebe um orçamento fechado
+          depois do diagnóstico inicial, sem custo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Quanto tempo leva? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Varia com o escopo — um painel simples de uma fonte de dados é mais rápido
+          que um sistema com múltiplas visões e integrações. O prazo entra no orçamento inicial.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Preciso ter os dados organizados antes? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Não. Parte do trabalho é justamente organizar dados que hoje estão
+          espalhados em planilhas, formulários ou sistemas diferentes.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Só funciona pra empresa, ou dá pra TCC/mestrado também? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Os dois. Pra pesquisa acadêmica o entregável muda (análise com testes de
+          hipótese e relatório, não necessariamente um app), mas o rigor estatístico é o mesmo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Dá pra ver o trabalho funcionando antes de contratar? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Sim — é literalmente a seção "Portfólio" acima. Os 5 cases estão publicados
+          e você pode clicar e usar cada um agora, não só ver print.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL ────────────────────────────────────────── -->
+  <section class="final-cta grid-bg">
+    <div class="wrap">
+      <div class="kicker" style="justify-content:center;">Próximo passo</div>
+      <h2 class="sec-title" style="text-align:center;">Tem um dado parado numa planilha que devia ser um painel?</h2>
+      <p class="sec-sub" style="text-align:center;">Manda uma mensagem contando o que você precisa
+      acompanhar — o diagnóstico inicial não tem custo.</p>
+      <div class="final-ctas">
+        <a class="btn btn-primary" href="https://wa.me/5561993550408?text=Ol%C3%A1%2C%20vi%20a%20landing%20page%20da%20Kizashi%20e%20quero%20conversar%20sobre%20um%20projeto" target="_blank" rel="noopener">📱 Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:mateus.fslima22@gmail.com?subject=Projeto%20de%20dashboard%20%2F%20an%C3%A1lise%20de%20dados">✉️ Enviar e-mail</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Kizashi Consultoria — todos os dados exibidos no portfólio são fictícios ou públicos,
+      gerados exclusivamente para fins de demonstração. ·
+      <a href="index.html">Ver site principal</a>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ accordion — único JS da página
+    document.querySelectorAll('.faq-item').forEach(function(item){
+      item.querySelector('.faq-q').addEventListener('click', function(){
+        var wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(function(o){ o.classList.remove('open'); });
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
